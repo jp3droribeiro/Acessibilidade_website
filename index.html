@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acessibilidade Web | Inclusão Digital e Boas Práticas</title>
+    <meta name="description" content="Site dedicado à acessibilidade digital, inclusão de pessoas com deficiência e boas práticas conforme as diretrizes WCAG 2.2.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Acessibilidade Web</h1>
+        <nav>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#principios">Princípios</a></li>
+                <li><a href="#praticas">Boas Práticas</a></li>
+                <li><a href="#video">Vídeo Acessível</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="acessibilidade">
+    <button id="aumentarFonte">Aumentar Fonte</button>
+    <button id="diminuirFonte">Diminuir Fonte</button>
+    <button id="altoContraste">Alto Contraste</button>
+    <button id="resetarEstilos">Resetar Estilos</button>
+    </div>
+
+
+    <main>
+        <section id="sobre">
+            <h2>Sobre a Acessibilidade Digital</h2>
+            <p>No Brasil, mais de 17 milhões de pessoas vivem com algum tipo de deficiência. A acessibilidade digital é um direito garantido pela <strong>Lei Brasileira de Inclusão (LBI)</strong>, que busca assegurar o acesso igualitário à informação e à comunicação por meio de tecnologias acessíveis a todos.</p>
+            <p>A acessibilidade na web não beneficia apenas pessoas com deficiência, mas toda a sociedade. Um site acessível é mais intuitivo, organizado e fácil de usar, proporcionando uma melhor experiência para todos os usuários.</p>
+        </section>
+
+        <section id="principios">
+            <h2>Princípios Fundamentais da Acessibilidade</h2>
+            <ul>
+                <li><strong>Perceptível:</strong> O conteúdo deve ser apresentado de forma que todos possam perceber, incluindo alternativas textuais para imagens, legendas e contraste adequado.</li>
+                <li><strong>Operável:</strong> A navegação e os componentes devem ser acessíveis pelo teclado e outras tecnologias assistivas.</li>
+                <li><strong>Compreensível:</strong> As informações e a interface devem ser simples, consistentes e de fácil entendimento.</li>
+                <li><strong>Robusto:</strong> O conteúdo deve ser compatível com diferentes navegadores, dispositivos e leitores de tela.</li>
+            </ul>
+            <p>Esses princípios são definidos pelas <strong>Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2)</strong>, padrão internacional que orienta o desenvolvimento de sites inclusivos.</p>
+        </section>
+
+        <section id="praticas">
+            <h2>Boas Práticas de Desenvolvimento Acessível</h2>
+            <p>Adotar boas práticas de acessibilidade é essencial para promover a inclusão digital. Veja algumas recomendações:</p>
+            <ul>
+                <li>Utilize tags semânticas do HTML para estruturar corretamente o conteúdo.</li>
+                <li>Inclua textos alternativos (atributo <code>alt</code>) em todas as imagens.</li>
+                <li>Garanta contraste adequado entre o texto e o fundo.</li>
+                <li>Ofereça navegação completa via teclado (tabulação lógica e visível).</li>
+                <li>Evite textos piscando ou animações que possam causar desconforto.</li>
+                <li>Forneça legendas e transcrições para conteúdos em áudio e vídeo.</li>
+            </ul>
+            <p>Seguindo essas práticas, é possível criar experiências digitais mais inclusivas, humanas e acessíveis a todos.</p>
+        </section>
+
+        <!-- <section id="video">
+            <h2>Vídeo Acessível</h2>
+            <p>O vídeo a seguir demonstra como pequenas ações no desenvolvimento web podem tornar um site mais inclusivo. Inclui legendas, descrição em áudio e linguagem de sinais.</p>
+            <video controls width="100%">
+                <source src="Acessibilidade_.mp4" type="video/mp4">
+                Seu navegador não suporta o elemento de vídeo.
+            </video>
+        </section> -->
+
+<section id="video">
+    <h2>Vídeo Acessível</h2>
+    <p>
+        O vídeo a seguir demonstra como pequenas ações no desenvolvimento web podem tornar um site mais inclusivo. 
+        Inclui legendas, descrição em áudio e linguagem de sinais.
+    </p>
+
+    <video id="videoAcessivel" controls width="100%">
+        <source src="Acessibilidade_.mp4" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+    </video>
+
+    <div style="text-align: center; margin-top: 1rem;">
+        <button id="botaoLegenda">Assistir com legendas</button>
+    </div>
+
+    <script>
+        const botao = document.getElementById("botaoLegenda");
+        const video = document.getElementById("videoAcessivel");
+        const source = video.querySelector("source");
+
+        let comLegenda = false;
+
+        botao.addEventListener("click", () => {
+            if (!comLegenda) {
+                source.src = "Acessibilidade_legenda.mp4";
+                botao.textContent = "Assistir sem legendas";
+                comLegenda = true;
+            } else {
+                source.src = "Acessibilidade_.mp4";
+                botao.textContent = "Assistir com legendas";
+                comLegenda = false;
+            }
+            video.load();
+            video.play();
+        });
+    </script>
+</section>
+
+
+
+
+        <section id="contato">
+            <h2>Participe da Inclusão Digital</h2>
+            <p>Quer colaborar com a causa da acessibilidade web ou receber orientações sobre boas práticas digitais? Entre em contato:</p>
+            <ul>
+                <li><strong>E-mail:</strong> acessibilidade@inclusaoweb.org</li>
+                <li><strong>Telefone:</strong> (86) 9999-0000</li>
+                <li><strong>Endereço:</strong> Av. Pres. Getúlio Vargas – Centro, Parnaíba – PI, 64200-200</li>
+            </ul>
+        </section>
+    </main>
+
+   
+
+
+    <footer>
+        <p>&copy; 2025 | Acessibilidade Web – Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+    const html = document.documentElement;
+    const body = document.body;
+    let tamanhoFonte = 100; // porcentagem inicial
+
+    // Aumentar fonte
+    document.getElementById("aumentarFonte").addEventListener("click", () => {
+        if (tamanhoFonte < 200) { // limite de 200%
+            tamanhoFonte += 10;
+            html.style.fontSize = `${tamanhoFonte}%`;
+        }
+    });
+
+    // Diminuir fonte
+    document.getElementById("diminuirFonte").addEventListener("click", () => {
+        if (tamanhoFonte > 70) { // limite mínimo de 70%
+            tamanhoFonte -= 10;
+            html.style.fontSize = `${tamanhoFonte}%`;
+        }
+    });
+
+    // Modo alto contraste
+    document.getElementById("altoContraste").addEventListener("click", () => {
+        body.classList.toggle("alto-contraste");
+    });
+
+    // Resetar estilos
+    document.getElementById("resetarEstilos").addEventListener("click", () => {
+        tamanhoFonte = 100;
+        html.style.fontSize = "100%";
+        body.classList.remove("alto-contraste");
+    });
+</script>
+
+</body>
+</html>
